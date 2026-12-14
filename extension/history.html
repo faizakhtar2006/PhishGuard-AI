@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard AI - Scan History</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-body">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">PG</div>
+      <div>
+        <h1>Scan History</h1>
+        <span>Stored locally on this browser only</span>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <a class="btn btn-secondary btn-sm" href="settings.html">Settings</a>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="row" style="flex-wrap: wrap;">
+      <input type="text" id="searchInput" placeholder="Search scanned URLs..." style="max-width: 320px;" />
+      <select id="filterSelect" style="max-width: 180px;">
+        <option value="all">All Results</option>
+        <option value="Healthy">Healthy Only</option>
+        <option value="Phishing">Phishing Only</option>
+      </select>
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+        <button class="btn btn-danger btn-sm" id="clearHistoryBtn">Clear History</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>URL</th>
+          <th>Result</th>
+          <th>Phishing Prob</th>
+          <th>Risk</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody id="historyTableBody"></tbody>
+    </table>
+    <p id="emptyState" class="disclaimer hidden">No local scan history recorded yet.</p>
+  </section>
+
+  <script src="history.js"></script>
+</body>
+</html>

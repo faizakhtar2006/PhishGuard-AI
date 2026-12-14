@@ -1,0 +1,178 @@
+{
+  "project": "PhishGuard AI",
+  "trained_at_utc": "2026-12-14T11:45:43.682314+00:00",
+  "training_duration_sec": 67.39,
+  "random_state": 42,
+  "default_threshold": 0.5,
+  "preprocessing": {
+    "url_normalization": "strip whitespace, lowercase, remove #fragment, strip scheme (http/https), strip leading www., strip trailing /",
+    "tokenizer": "RegexpTokenizer(r'[A-Za-z]+')",
+    "stemmer": "SnowballStemmer('english')",
+    "vectorizer": "CountVectorizer()",
+    "vocabulary_size": 299162
+  },
+  "dataset": {
+    "raw_rows": 549346,
+    "null_rows_dropped": 0,
+    "invalid_label_rows_dropped": 0,
+    "conflicting_url_rows_removed": 6,
+    "duplicate_rows_removed": 47947,
+    "empty_token_rows_removed": 918,
+    "cleaned_rows": 500475,
+    "healthy_count": 392836,
+    "phishing_count": 107639,
+    "train_rows": 400380,
+    "test_rows": 100095,
+    "split_ratio": "80:20 stratified"
+  },
+  "cross_validation": {
+    "strategy": "5-fold StratifiedKFold within training split (leak-free Pipeline)",
+    "logistic_regression": {
+      "model": "Logistic Regression",
+      "folds": 5,
+      "accuracy_mean": 0.963192,
+      "accuracy_std": 0.000554,
+      "precision_phishing_mean": 0.963169,
+      "precision_phishing_std": 0.001655,
+      "recall_phishing_mean": 0.861818,
+      "recall_phishing_std": 0.002036,
+      "f1_phishing_mean": 0.909678,
+      "f1_phishing_std": 0.001397,
+      "fit_time_mean_sec": 6.522
+    },
+    "multinomial_naive_bayes": {
+      "model": "Multinomial Naive Bayes",
+      "folds": 5,
+      "accuracy_mean": 0.961324,
+      "accuracy_std": 0.000295,
+      "precision_phishing_mean": 0.95516,
+      "precision_phishing_std": 0.001047,
+      "recall_phishing_mean": 0.860575,
+      "recall_phishing_std": 0.001499,
+      "f1_phishing_mean": 0.905403,
+      "f1_phishing_std": 0.000772,
+      "fit_time_mean_sec": 1.944
+    }
+  },
+  "selected_model": {
+    "name": "Logistic Regression",
+    "selection_rationale": "Logistic Regression achieved higher 5-fold CV phishing F1-score (0.9097 vs 0.9054), phishing recall (0.8618 vs 0.8606), and accuracy (0.9632 vs 0.9613).",
+    "artifact": "models/model.pkl"
+  },
+  "test_evaluation": {
+    "logistic_regression": {
+      "accuracy": 0.963605,
+      "precision_phishing": 0.961025,
+      "recall_phishing": 0.865896,
+      "f1_phishing": 0.910984,
+      "precision_macro": 0.962625,
+      "recall_macro": 0.928137,
+      "f1_macro": 0.944055,
+      "roc_auc": 0.990145,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            77811,
+            756
+          ],
+          [
+            2887,
+            18641
+          ]
+        ],
+        "tn": 77811,
+        "fp": 756,
+        "fn": 2887,
+        "tp": 18641,
+        "labels": [
+          "Healthy",
+          "Phishing"
+        ]
+      },
+      "classification_report": {
+        "Healthy": {
+          "precision": 0.9642246400158616,
+          "recall": 0.9903776394669518,
+          "f1-score": 0.9771261733588673,
+          "support": 78567.0
+        },
+        "Phishing": {
+          "precision": 0.9610249007578492,
+          "recall": 0.8658955778520996,
+          "f1-score": 0.9109835064141723,
+          "support": 21528.0
+        },
+        "accuracy": 0.9636045756531295,
+        "macro avg": {
+          "precision": 0.9626247703868553,
+          "recall": 0.9281366086595257,
+          "f1-score": 0.9440548398865198,
+          "support": 100095.0
+        },
+        "weighted avg": {
+          "precision": 0.9635364539251828,
+          "recall": 0.9636045756531295,
+          "f1-score": 0.9629004944140109,
+          "support": 100095.0
+        }
+      }
+    },
+    "multinomial_naive_bayes": {
+      "accuracy": 0.962186,
+      "precision_phishing": 0.954506,
+      "recall_phishing": 0.865431,
+      "f1_phishing": 0.907789,
+      "precision_macro": 0.959276,
+      "recall_macro": 0.927064,
+      "f1_macro": 0.942002,
+      "roc_auc": 0.988436,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            77679,
+            888
+          ],
+          [
+            2897,
+            18631
+          ]
+        ],
+        "tn": 77679,
+        "fp": 888,
+        "fn": 2897,
+        "tp": 18631,
+        "labels": [
+          "Healthy",
+          "Phishing"
+        ]
+      },
+      "classification_report": {
+        "Healthy": {
+          "precision": 0.9640463661636219,
+          "recall": 0.9886975447707053,
+          "f1-score": 0.9762163588722093,
+          "support": 78567.0
+        },
+        "Phishing": {
+          "precision": 0.9545058660792048,
+          "recall": 0.865431066518023,
+          "f1-score": 0.9077886325431822,
+          "support": 21528.0
+        },
+        "accuracy": 0.9621859233727958,
+        "macro avg": {
+          "precision": 0.9592761161214134,
+          "recall": 0.9270643056443642,
+          "f1-score": 0.9420024957076958,
+          "support": 100095.0
+        },
+        "weighted avg": {
+          "precision": 0.9619944366384975,
+          "recall": 0.9621859233727958,
+          "f1-score": 0.9614992192307557,
+          "support": 100095.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="popup-body">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">PG</div>
+      <div>
+        <h1>PhishGuard AI</h1>
+        <span>ML Phishing Protection</span>
+      </div>
+    </div>
+    <div class="status-pill" id="backendStatusPill" title="Backend connection status">
+      <span class="dot checking" id="backendDot"></span>
+      <span id="backendStatusText">Checking</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <span class="label">Current Browser Tab</span>
+    <div class="url-box" id="currentTabUrl">Loading active tab...</div>
+    <div style="margin-top: 10px; display: flex; gap: 8px;">
+      <button class="btn btn-primary btn-full" id="scanTabBtn">
+        <span class="spinner hidden" id="scanSpinner"></span>
+        <span id="scanBtnText">Scan Website</span>
+      </button>
+    </div>
+    <div class="row" style="margin-top: 12px;">
+      <div>
+        <div style="font-size: 13px; font-weight: 600;">Automatic Scanning</div>
+        <div style="font-size: 11px; color: var(--text-secondary);">Scan visited tabs automatically</div>
+      </div>
+      <label class="switch" title="Toggle automatic scanning">
+        <input type="checkbox" id="autoScanToggle" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="consent-box hidden" id="consentBox">
+      <strong>Privacy Consent Required:</strong> Enabling automatic scanning sends visited tab URLs (with sensitive query values redacted) to your configured PhishGuard AI API for lexical analysis. Auto-scanning does not guarantee blocking all malicious pages before load.
+      <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <button class="btn btn-primary btn-sm" id="acceptConsentBtn">I Consent &amp; Enable</button>
+        <button class="btn btn-secondary btn-sm" id="declineConsentBtn">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="resultCard">
+    <div class="gauge-section">
+      <div class="gauge-wrap">
+        <svg class="gauge-svg" viewBox="0 0 100 100">
+          <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+          <circle class="gauge-fill" id="gaugeCircle" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+        </svg>
+        <div class="gauge-text">
+          <span class="gauge-percent" id="gaugePercent">--</span>
+          <span class="gauge-sub">Phishing</span>
+        </div>
+      </div>
+      <div style="flex: 1;">
+        <span class="badge badge-grey" id="riskBadge">Not Scanned</span>
+        <div style="font-size: 16px; font-weight: 700; margin-top: 5px;" id="classificationText">Ready to Scan</div>
+        <div style="font-size: 12px; color: var(--text-secondary); margin-top: 3px;" id="statusMessage">
+          Click "Scan Website" to analyze the current tab URL.
+        </div>
+      </div>
+    </div>
+    <p class="disclaimer" id="disclaimerText">
+      Predictions are statistical estimates from URL text patterns. A Healthy result does not guarantee safety.
+    </p>
+  </section>
+
+  <section class="card">
+    <span class="label">Manual URL Scanner</span>
+    <form id="manualScanForm" class="input-group">
+      <input type="text" id="manualUrlInput" placeholder="https://example.com/login" aria-label="URL to scan" />
+      <button type="submit" class="btn btn-secondary btn-sm" id="manualScanBtn">Check</button>
+    </form>
+  </section>
+
+  <nav class="nav-grid">
+    <button class="btn btn-secondary btn-sm" id="openHistoryBtn">History</button>
+    <button class="btn btn-secondary btn-sm" id="openWebsiteBtn">Open Website</button>
+    <button class="btn btn-secondary btn-sm" id="openSettingsBtn">Settings</button>
+  </nav>
+
+  <script src="popup.js"></script>
+</body>
+</html>

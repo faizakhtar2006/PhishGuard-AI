@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard AI - Security Warning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-body">
+  <section class="card" style="border-color: rgba(239, 68, 68, 0.55); max-width: 660px; margin: 40px auto;">
+    <div class="brand" style="margin-bottom: 14px;">
+      <div class="brand-logo" style="background: linear-gradient(135deg, #ef4444, #f59e0b);">!</div>
+      <div>
+        <h1>Suspected Phishing Website Detected</h1>
+        <span>PhishGuard AI Real-Time URL Analysis</span>
+      </div>
+    </div>
+
+    <p style="margin-bottom: 12px; color: var(--text-secondary);">
+      Our machine learning model flagged the URL below as potentially malicious based on lexical URL patterns.
+    </p>
+
+    <div class="url-box" id="flaggedUrlBox" style="margin-bottom: 14px;"></div>
+
+    <div class="row" style="margin-bottom: 14px;">
+      <div>
+        <span class="label">Phishing Probability</span>
+        <strong id="probText" style="font-size: 20px; color: #f87171;">--</strong>
+      </div>
+      <div>
+        <span class="label">Risk Classification</span>
+        <span class="badge badge-high" id="riskText">High Risk</span>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn btn-primary" id="leaveSiteBtn">Leave Suspicious Website</button>
+      <button class="btn btn-danger" id="dismissWarningBtn">Dismiss Warning &amp; Continue</button>
+    </div>
+
+    <p class="disclaimer" style="margin-top: 14px;">
+      Note: Automatic scanning analyzes URLs after tab navigation updates and does not prevent every malicious page from loading. Predictions are statistical estimates.
+    </p>
+  </section>
+
+  <script src="warning.js"></script>
+</body>
+</html>

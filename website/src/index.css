@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --pg-bg: #050914;
+  --pg-surface: #0b1222;
+  --pg-card: rgba(13, 21, 38, 0.82);
+  --pg-border: rgba(56, 189, 248, 0.16);
+  --pg-text: #f8fafc;
+  --pg-muted: #94a3b8;
+  --pg-input: #080e1c;
+}
+
+html.light {
+  --pg-bg: #f1f5f9;
+  --pg-surface: #ffffff;
+  --pg-card: rgba(255, 255, 255, 0.92);
+  --pg-border: rgba(15, 23, 42, 0.12);
+  --pg-text: #0f172a;
+  --pg-muted: #475569;
+  --pg-input: #f8fafc;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background-color: var(--pg-bg);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(59, 130, 246, 0.14), transparent 38%);
+  color: var(--pg-text);
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pg-glass {
+  background: var(--pg-card);
+  border: 1px solid var(--pg-border);
+  backdrop-filter: blur(12px);
+}
+
+.pg-subcard {
+  background: rgba(15, 23, 42, 0.48);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+html.light .pg-subcard {
+  background: rgba(241, 245, 249, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.pg-accent-text {
+  color: #22d3ee;
+}
+
+html.light .pg-accent-text {
+  color: #0284c7;
+}
+
+.pg-danger-btn {
+  color: #fda4af;
+}
+
+html.light .pg-danger-btn {
+  color: #be123c;
+}
+
+.pg-input {
+  background: var(--pg-input);
+  border: 1px solid var(--pg-border);
+  color: var(--pg-text);
+}
+
+.pg-muted {
+  color: var(--pg-muted);
+}
+
+.pg-gradient-text {
+  background: linear-gradient(135deg, #22d3ee, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

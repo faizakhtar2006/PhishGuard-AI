@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: phishguard-ai-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60 --max-requests 500 --max-requests-jitter 50
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: RATELIMIT_PREDICT
+        value: 60 per minute
+      - key: RATELIMIT_DEFAULT
+        value: 240 per hour

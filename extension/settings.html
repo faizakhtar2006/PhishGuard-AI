@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishGuard AI - Extension Settings</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-body">
+  <header class="header">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">PG</div>
+      <div>
+        <h1>Extension Settings</h1>
+        <span>Privacy, Scanning &amp; Backend Preferences</span>
+      </div>
+    </div>
+    <a class="btn btn-secondary btn-sm" href="history.html">View History</a>
+  </header>
+
+  <section class="card">
+    <span class="label">Scanning &amp; Real-Time Protection</span>
+    <div class="row" style="margin: 10px 0;">
+      <div>
+        <strong>Automatic URL Scanning</strong>
+        <div class="disclaimer" style="margin-top: 2px;">Requires explicit consent. Sends visited tab URLs to the API for lexical analysis.</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="autoScanEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="consent-box hidden" id="settingsConsentBox">
+      <strong>Consent Confirmation:</strong> Do you consent to transmitting visited tab URLs (with sensitive query values redacted) to your configured PhishGuard AI API? Automatic scanning does not prevent every malicious page from loading.
+      <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <button class="btn btn-primary btn-sm" id="confirmConsentBtn">I Consent &amp; Enable</button>
+        <button class="btn btn-secondary btn-sm" id="cancelConsentBtn">Cancel</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin: 12px 0;">
+      <div>
+        <strong>Browser Notifications</strong>
+        <div class="disclaimer" style="margin-top: 2px;">Show desktop alert when a suspected phishing URL is detected.</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="notificationsEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row" style="margin: 12px 0;">
+      <div>
+        <strong>Warning Interstitial Page</strong>
+        <div class="disclaimer" style="margin-top: 2px;">Show a warning screen during automatic scans when a phishing URL is flagged.</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="interstitialEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="label">Privacy &amp; Storage</span>
+    <div class="row" style="margin: 10px 0;">
+      <div>
+        <strong>Save Local Scan History</strong>
+        <div class="disclaimer" style="margin-top: 2px;">Stored exclusively in chrome.storage.local on this device.</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="historyEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row" style="margin: 12px 0;">
+      <div>
+        <strong>Redact Sensitive Query Parameters</strong>
+        <div class="disclaimer" style="margin-top: 2px;">Strip values of token, password, code, session, and key query params before sending URLs.</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="stripSensitiveParams" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row" style="margin-top: 12px;">
+      <div>
+        <strong>Theme Mode</strong>
+        <div class="disclaimer" style="margin-top: 2px;">Switch between dark cybersecurity theme and light mode.</div>
+      </div>
+      <select id="themeSelect" style="max-width: 150px;">
+        <option value="dark">Dark Mode</option>
+        <option value="light">Light Mode</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="card">
+    <span class="label">Backend API &amp; Detection Threshold</span>
+    <div style="margin-top: 8px;">
+      <label class="label" for="apiEndpoint">Flask API Endpoint</label>
+      <div class="input-group">
+        <input type="url" id="apiEndpoint" placeholder="http://127.0.0.1:5000" />
+        <button class="btn btn-secondary btn-sm" id="testConnectionBtn" type="button">Test</button>
+      </div>
+      <div id="connectionStatusMsg" class="disclaimer"></div>
+    </div>
+
+    <div style="margin-top: 12px;">
+      <label class="label" for="websiteUrl">PhishGuard AI Website URL</label>
+      <input type="url" id="websiteUrl" placeholder="http://localhost:5173" />
+    </div>
+
+    <div style="margin-top: 12px;">
+      <label class="label" for="thresholdInput">Phishing Detection Threshold (0.10 – 0.90)</label>
+      <input type="number" id="thresholdInput" min="0.1" max="0.9" step="0.05" />
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+      <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+      <button class="btn btn-danger" id="revokeConsentBtn">Revoke Auto-Scan Consent</button>
+    </div>
+    <p id="saveMessage" class="disclaimer"></p>
+  </section>
+
+  <script src="settings.js"></script>
+</body>
+</html>
