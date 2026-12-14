@@ -8,11 +8,7 @@
 
 Phishing remains one of the most prevalent initial-access vectors on the web, relying on deceptive domain lookalikes, excessive subdomains, and credential-themed URL paths. PhishGuard AI inspects URL strings lexically — **without ever visiting, fetching, or downloading content from the target website** — to estimate phishing probability and classify links as **Healthy** or **Phishing** with **Low**, **Medium**, or **High** risk indicators.
 
-### Reference Materials
-- Reference GitHub Repository: [codejay411/Phishing-Website-Detection-System](https://github.com/codejay411/Phishing-Website-Detection-System) (inspected for dataset and baseline NLP pipeline concept; PhishGuard AI fixes train/test vectorization data leakage, adds URL normalization consistency between training and inference, adds duplicate/conflicting-label removal, and performs leak-free 5-fold cross-validation).
-- Note on reference videos (`https://youtu.be/jghcSqQXYT8` and `https://youtu.be/dJqeWceJdl8`): External YouTube video streams were inaccessible in the build environment, so development proceeded from the official reference GitHub repository and dataset.
 
----
 
 ## 2. Problem Statement
 
